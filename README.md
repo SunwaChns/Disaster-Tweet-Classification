@@ -2,7 +2,7 @@
 
 A beginner NLP project that predicts whether a tweet is about a real disaster. I built a simple baseline first, then a fine-tuned DistilBERT model to compare it with. I also put a lot of effort into checking that the results can be trusted: removing duplicates, keeping the test set untouched until the end, and measuring how uncertain the scores are.
 
-**Short result:** On a held-out test set, DistilBERT reached an F1 score of **0.775** on the disaster class, against **0.673** for the baseline. Both models find about the same number of real disasters, but DistilBERT makes far fewer false alarms (63 vs. 147). The label quality of the dataset limits how high any score can go (see Limitations).
+**Short result:** DistilBERT reached an F1 score of **0.775** on the disaster class, against **0.673** for the baseline. Both models find about the same number of real disasters, but DistilBERT makes far fewer false alarms (63 vs. 147). The label quality of the dataset limits how high any score can go (see Limitations).
 
 ## Task
 
@@ -78,7 +78,7 @@ I first removed duplicates by comparing raw tweet text, which removed 147 repeat
 - **Same events in every split.** The split is random, so events like the Australian bush fires and the Taal volcano appear in training and test. The scores show how well the model handles familiar kinds of events. They do not show how it would do on a brand-new disaster, which I did not test.
 - **Small test set.** Only 291 disaster tweets, so scores are fuzzy (see the bootstrap ranges). The bootstrap only covers luck in which tweets were chosen, not label noise or the issue above.
 - **Baseline not tuned.** It uses default settings plus class weights. A tuned baseline could narrow the gap.
-- **Little repetition.** One split, and no systematic repeats over several seeds. The model was trained twice with the same settings (the first run was lost), and its validation F1 at threshold 0.4 differed by less than 0.01, which gives a rough idea of run-to-run variation.
+- **Little repetition.** One split, and no repeats over several seeds. The model was trained twice with the same settings (the first run was lost), and its validation F1 at threshold 0.4 differed by less than 0.01, which gives a rough idea of run-to-run variation.
 - **Near-duplicates.** Only exact duplicates after cleaning were removed. Slightly reworded copies may remain.
 - **Not a real alert system.** The model reads text only. It does not check facts, time, or location.
 
@@ -90,12 +90,10 @@ I first removed duplicates by comparing raw tweet text, which removed 147 repeat
 - Use the validation set for all choices (epoch, threshold) and touch the test set once.
 - Accuracy can look good while a model is useless on the rare class. Compare against a do-nothing baseline.
 - A threshold moves a model along the precision/recall trade-off. Where to put it depends on which mistake costs more.
-- Report uncertainty, and say what the numbers do not cover.
 - Save trained models to permanent storage right after training.
 
 ## What I would do next
 
-- Audit labels: hand-label a random sample of 100 tweets without looking at `target` and measure how often I disagree with it.
 - Split by event or by time, to test on disasters the model has not seen.
 - Tune the baseline, and try other seeds and a larger model.
 - Look at confident mistakes in more detail, and consider relabeling or filtering questionable examples.
@@ -110,7 +108,7 @@ Run in Google Colab with Python, pandas, scikit-learn, Hugging Face `transformer
 4. Fine-tune `distilbert-base-uncased` with the settings listed above.
 5. Choose thresholds on validation, then score the test set once.
 
-The notebook is at: `[add link]`. The trained model is not included in this repository.
+The trained model is not included in this repository.
 
 ## Credits
 
