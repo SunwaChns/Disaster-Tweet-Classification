@@ -1,0 +1,37 @@
+# Jupyter / Colab
+.ipynb_checkpoints/
+ 
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+ 
+# Secrets: never commit these
+.env
+kaggle.json
+*token*
+ 
+# Data: download it with kagglehub instead (see the README)
+data/
+*.csv
+*.zip
+ 
+# Models and training output (too large for GitHub; see the README)
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+distilbert-out/
+distilbert-disaster/
+checkpoint-*/
+runs/
+wandb/
+ 
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+ 
